@@ -1,0 +1,22 @@
+order:
+    dwarf_init();
+    // init scene
+    dwarf_start(); // calls the game loop, so game's main is basically just config of scene
+
+init() - initialize whole engine
+
+modules:
+    Game loop call
+    event scheduler (event based architecture ig?)
+    Time manipulation (basically update function takes int ticks as param)
+    stack based event bindings (every window pushes its bindings on stack when opened)
+    savefiles??
+    Gameobjects (draw, tick)
+        Data oriented design for entity storing, probably struct of arrays would be nice to have
+    UI framework:
+        tileset (basically atlas) renderer (idea copiable from prev iteration)
+        windows (render area system)
+
+
+
+
