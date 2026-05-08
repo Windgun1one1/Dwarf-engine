@@ -2,7 +2,7 @@
 
 Dwarf Engine is a C++23 game engine for creating ASCII/tile-based applications and games. It uses SDL3 for rendering and is an implementation of Entity Component System (ECS) architecture.
 
-The idea was to use object oriented approach in the internal implementation of engine, but expose a nearly-procedural, C-like API, with only ocassional objective syntax for the end user
+The design idea was to use object oriented approach in the internal implementations of the project, but expose a nearly-procedural, C-like API, with only ocassional objective syntax for the end user
 
 ## Features
 
@@ -112,16 +112,15 @@ Rather staightforward implementation of ECS leads to limited amount of available
 To bypass it one can create a component that uses less efficient, but unlimited in size data structure, like linked list, to store unlimited amount of components.
 While, if frequently accessed, this defeats the purpose of data-oriented design that ECS represents, it can be used in rarerly used secondary components that are accessed every once in a while.
 
-This way the concept of dynamic link (dynlink) components was born. They are used just as any other component, they are simply much slower, and so user is discouraged to use them for frequently accessed data, like components that are a primary for a system.
+This way the concept of dynamic link (dynlink) components was born. They are used just as any other component, they are simply much slower, and so user is discouraged from using them for frequently accessed data, like components that are a primary for a system.
 
-Dynlink components are created the same as normal ones, their structs and convention are the same. The only difference is that dynlink components have to be assigned ID 64+ and are declared to engine and accessed from entity using special functions.
+Dynlink components are created the same as normal ones, their structs and convention are the same. The only difference is that dynlink components have to be assigned ID 64+ and are declared to engine and managed using special functions.
 
 ```cpp
 // utils.h
 void declare_dynlink_component(unsigned component_id, size_t size);
 void* add_dynlink_component(entity_t e, unsigned component_id);
 void remove_dynlink_component(entity_t e, unsigned component_id);
-void* get_dynlink_component(entity_t e, unsigned component_id);
 ```
 *Note: This idea could be expanded to systems, but doing a search every frame to get the system data is too inefficient to consider as a native part of engine*
 *Thus, it's preffered for a system to require many components, rather than for a component to be used as primary by many systems*
@@ -138,6 +137,7 @@ That makes populating initial scene much more meaningful and easy to read and fo
 
 ### Config
 Window size, tileset dimensions and few other constants can be configured in `defs.h` file
+
 *Make sure you have your tileset in the same directory as executable before launch*
 
 ### Prerequisites
